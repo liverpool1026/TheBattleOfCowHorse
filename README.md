@@ -28,13 +28,15 @@
 
 ## 📖 What Is This?
 
-**TheBattleOfCowHorse** is a battle-record tracker for the eternal rivalry between three legendary combatants: 🐄 **牛** (Cow), 🐴 **马** (Horse), and 👑 **太后** (Empress Dowager). 
+**TheBattleOfCowHorse** is a battle-record tracker for the eternal rivalry between three legendary combatants: 🐄 **牛** (Cow), 🐴 **马** (Horse), and 👑 **太后天崩開局整頓爛總拯救黎總** (Empress Dowager — **太后** for short). 
 
 Built as a sleek, Three Kingdoms–themed single-page app (`index.html`), it lets you log match results, visualise win-rate trends, and export data — all backed by a simple `data.json` file.
 
 ---
 
 ## 👑 Hall of the Empress — 太后 Stats
+
+> **Full title:** 👑 **太后天崩開局整頓爛總拯救黎總**
 
 > 太后 does not lower herself to every battle. She picks her moments. And when she does appear on the battlefield… history remembers.
 
@@ -95,7 +97,7 @@ Each entry in `data.json` follows the schema:
 [25, "19/01/2026", "牛", "太后", "太后"]
 ```
 
-Players can be `"牛"`, `"马"`, or `"太后"`.
+Players can be `"牛"`, `"马"`, or `"太后"`. Records always use the short name `"太后"`, not the full title.
 
 ---
 
@@ -118,7 +120,7 @@ start index.html       # Windows
 
 ## 📜 Lore
 
-Long ago, 牛 and 马 waged endless war across the plains. Kingdoms fell. Legends were forged. And presiding over it all — watching from her throne with calm, imperial eyes — was **太后**.
+Long ago, 牛 and 马 waged endless war across the plains. Kingdoms fell. Legends were forged. And presiding over it all — watching from her throne with calm, imperial eyes — was **太后天崩開局整頓爛總拯救黎總**.
 
 She is not merely a player. She is the reason the game exists.
 

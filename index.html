@@ -180,6 +180,7 @@
     .bull .card-name    { color:var(--bull); }
     .horse .card-name   { color:var(--horse); }
     .empress .card-name { color:var(--empress); }
+    .card-fullname { font-size:.78rem; font-weight:600; color:var(--empress); letter-spacing:.08rem; line-height:1.4; margin-bottom:.35rem; word-break:keep-all; overflow-wrap:anywhere; }
     .card-subtitle { font-size:.67rem; color:var(--muted); letter-spacing:.2rem; margin-bottom:.9rem; }
     .stat-row { display:flex; justify-content:space-around; }
     .stat-item { text-align:center; }
@@ -673,8 +674,10 @@
 const P = {
   '牛':  { cls:'bull',    icon:'🐂', label:'Bull',    hex:'#E8A012' },
   '马':  { cls:'horse',   icon:'🐴', label:'Horse',   hex:'#4A90D9' },
-  '太后':{ cls:'empress', icon:'👑', label:'Empress', hex:'#C41E3A' },
+  '太后':{ cls:'empress', icon:'👑', label:'Empress', hex:'#C41E3A', full:'太后天崩開局整頓爛總拯救黎總' },
 };
+// Data keys stay short (e.g. '太后'); `full` is the ceremonial full title, shown on the stat card and as a tooltip.
+const fullName = n => P[n].full || n;
 const PLAYERS = Object.keys(P);
 
 /* ═══════════════════════════
@@ -976,7 +979,8 @@ function renderStats() {
     return `
     <div class="stat-card ${cfg.cls}">
       <div class="card-icon">${cfg.icon}</div>
-      <div class="card-name">${name}</div>
+      <div class="card-name" title="${fullName(name)}">${name}</div>
+      ${cfg.full ? `<div class="card-fullname">${cfg.full}</div>` : ''}
       <div class="card-subtitle">${cfg.label}</div>
       <div class="stat-row">
         <div class="stat-item"><div class="stat-val">${wins}</div><div class="stat-lbl">Wins</div></div>
@@ -1009,9 +1013,9 @@ function renderH2H() {
     <div class="h2h-card">
       <div class="h2h-label">Head to Head · ${total} games</div>
       <div class="h2h-match">
-        <span class="pb ${pa.cls}">${pa.icon} ${a}</span>
+        ${badge(a)}
         <span class="h2h-vs">vs</span>
-        <span class="pb ${pb.cls}">${pb.icon} ${b}</span>
+        ${badge(b)}
       </div>
       <div class="h2h-score">
         <span style="color:${pa.hex}">${aw}</span>
@@ -1070,8 +1074,8 @@ function renderCharts() {
 /* ═══════════════════════════
    TABLE
 ═══════════════════════════ */
-const badge  = n => { const p=P[n]; return `<span class="pb ${p.cls}">${p.icon} ${n}</span>`; };
-const wbadge = n => { const p=P[n]; return `<span class="wb ${p.cls}">⚔ ${p.icon} ${n}</span>`; };
+const badge  = n => { const p=P[n]; return `<span class="pb ${p.cls}" title="${fullName(n)}">${p.icon} ${n}</span>`; };
+const wbadge = n => { const p=P[n]; return `<span class="wb ${p.cls}" title="${fullName(n)}">⚔ ${p.icon} ${n}</span>`; };
 const rp     = (p1,w) => w===p1?'<span class="rp p1">P1 ✓</span>':'<span class="rp p2">P2 ✓</span>';
 const parseDate = d => { const [dd,mm,yy]=d.split('/').map(Number); return new Date(yy,mm-1,dd); };
 

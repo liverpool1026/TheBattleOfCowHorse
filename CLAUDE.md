@@ -52,6 +52,8 @@ sys.exit(len(errors) > 0)
 
 Valid players: `"牛"`, `"马"`, `"太后"`. Winner must be Player1 or Player2.
 
+太后's full title is **太后天崩開局整頓爛總拯救黎總**. It is display-only: it lives in the `full` field of the `P` config in `index.html` (shown on the stat card and as badge tooltips). Data, CI validation and most UI keep the short `"太后"`; never write the full title into `data.json`.
+
 ### index.html Structure
 
 All application logic is in `index.html` (~1300 lines). Key sections:
